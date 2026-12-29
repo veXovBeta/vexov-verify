@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vexov-verify"
+version = "0.1.0"
+description = "Zero-dependency thin HTTP client & CLI for veXov(TM) deterministic physics sign-off, 9-domain compliance audits, MCP tools, and VX1 verification shields."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+authors = [{ name = "veXov", email = "vexov.app@gmail.com" }]
+keywords = [
+  "eda",
+  "photonics",
+  "serdes",
+  "semiconductor",
+  "compliance",
+  "mcp",
+  "hardware-verification",
+  "ai-infrastructure",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+vexov-verify = "vexov.cli:main"
+
+[project.urls]
+Homepage = "https://www.vexov.app"
+Documentation = "https://www.vexov.app/developers"
+Engineering_Hub = "https://eda.vexov.app"
+Live_Audit = "https://www.vexov.app/track-record"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vexov*"]
