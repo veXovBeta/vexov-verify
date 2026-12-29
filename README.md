@@ -1,5 +1,21 @@
 # `vexov-verify` — Official Thin Client, CLI & Agent Skills for veXov™ (`VX1`)
 
+[![PyPI version](https://img.shields.io/pypi/v/vexov-verify.svg)](https://pypi.org/project/vexov-verify/) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20(pure%20stdlib)-brightgreen.svg)](https://pypi.org/project/vexov-verify/) [![VX1 Thermal Sign-Off](https://www.vexov.app/badge/vx1/thermal-power.svg?verdict=PASS)](https://www.vexov.app/tools/liquid-cooling-pue-calculator) [![VX1 HBM4 Memory](https://www.vexov.app/badge/vx1/memory-arch.svg?verdict=PASS)](https://www.vexov.app/tools/hbm4-sram-memory-calculator) [![VX1 224G SerDes](https://www.vexov.app/badge/vx1/serdes-dsp.svg?verdict=PASS)](https://www.vexov.app/tools/224g-pam4-serdes-calculator)
+
+## Pre-Flux CD & ArgoCD GitOps Admission Gate
+
+Run `vexov-verify` in pull-request CI so oversized LLM GPU pods (`OOMKilled`), thermal throttle violations, and regulatory compliance failures are blocked **before** Flux CD or ArgoCD syncs manifests to production clusters:
+
+```mermaid
+flowchart LR
+    A[PR / Claude Code / Cursor] --> B[vexov-verify CI Gate]
+    B -->|PASS + VX1 Seal| C[Git Merge to main]
+    B -->|FAIL OOM / Thermal / JEDEC| X[Block Bad Manifest]
+    C --> D[Flux CD / ArgoCD Sync]
+    D --> E[Production GPU Cluster]
+```
+
+
 [![Verified by veXov™ VX1 — Coupled EDA](https://www.vexov.app/badge/vx1/coupled.svg?verdict=PASS&label=Coupled+EDA)](https://eda.vexov.app/)
 [![Verified by veXov™ VX1 — 224G SerDes](https://www.vexov.app/badge/vx1/serdes-dsp.svg?verdict=PASS&label=224G+SerDes)](https://serdes.vexov.app/)
 [![Verified by veXov™ VX1 — Thermal & Power](https://www.vexov.app/badge/vx1/thermal-power.svg?verdict=PASS&label=130kW+Cooling)](https://thermal.vexov.app/)
