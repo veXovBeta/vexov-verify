@@ -1,0 +1,11 @@
+{
+  "name": "vexov-verify",
+  "skills": [
+    {
+      "name": "vexov-verify",
+      "path": "skills"
+    }
+  ],
+  "a2a_card": "https://www.vexov.app/.well-known/agent.json",
+  "mcp_url": "https://www.vexov.app/mcp"
+}
